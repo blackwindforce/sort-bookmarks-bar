@@ -10,7 +10,11 @@ const sort = (xs) =>
 const compare = (a, b) => compareUrlOrigin(a, b) || compareTitle(a, b);
 
 const compareUrlOrigin = (a, b) =>
-  a.url && b.url && new URL(a.url).origin.localeCompare(new URL(b.url).origin);
+  a.url &&
+  b.url &&
+  new URL(a.url).origin.localeCompare(new URL(b.url).origin, undefined, {
+    numeric: true,
+  });
 
 const compareTitle = (a, b) =>
   a.title.localeCompare(b.title, undefined, { numeric: true });
